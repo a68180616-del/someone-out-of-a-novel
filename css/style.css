@@ -709,3 +709,253 @@ body::before {
   }
 
   }
+/* =========================================
+   INTERACTIVE EXPERIENCE — LAYER TWO
+========================================= */
+
+/* FLOATING CHAPTER NAVIGATOR */
+
+.chapter-navigator {
+  position: fixed;
+  right: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navigator-toggle {
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(182, 154, 112, 0.45);
+  border-radius: 50%;
+  background: rgba(21, 17, 22, 0.92);
+  color: var(--gold);
+  font-size: 23px;
+  cursor: pointer;
+  backdrop-filter: blur(15px);
+  transition: 0.4s;
+}
+
+.navigator-toggle:hover {
+  background: var(--burgundy);
+  transform: rotate(90deg);
+}
+
+.navigator-panel {
+  width: 0;
+  max-height: 65vh;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0;
+  background: rgba(21, 17, 22, 0.96);
+  border: 1px solid transparent;
+  backdrop-filter: blur(18px);
+  transition: width 0.4s, opacity 0.4s, padding 0.4s;
+}
+
+.chapter-navigator.expanded .navigator-panel {
+  width: 230px;
+  opacity: 1;
+  padding: 22px;
+  border-color: var(--line);
+  overflow-y: auto;
+}
+
+.navigator-panel > p {
+  color: var(--gold);
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.navigator-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.navigator-link {
+  padding: 8px 5px;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid rgba(190, 155, 130, 0.08);
+  background: transparent;
+  color: var(--muted);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.navigator-link:hover,
+.navigator-link.current {
+  color: var(--gold);
+  padding-left: 12px;
+}
+
+
+/* PHOTOGRAPH LIGHTBOX */
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 35px;
+  background: rgba(5, 4, 6, 0.96);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+
+.image-lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.image-lightbox img {
+  max-width: min(85vw, 650px);
+  max-height: 75vh;
+  object-fit: contain;
+  border: 1px solid rgba(182, 154, 112, 0.3);
+  padding: 10px;
+  background: #151116;
+  box-shadow: 0 20px 100px rgba(100, 30, 43, 0.2);
+  transform: scale(0.92);
+  transition: transform 0.5s;
+}
+
+.image-lightbox.active img {
+  transform: scale(1);
+}
+
+.image-lightbox > p {
+  margin-top: 22px;
+  color: var(--gold);
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  background: transparent;
+  border: none;
+  color: var(--ivory);
+  font-size: 38px;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.lightbox-close:hover {
+  color: var(--gold);
+  transform: rotate(90deg);
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+
+/* CHAPTER INTERACTION DETAILS */
+
+.chapter {
+  scroll-margin-top: 40px;
+}
+
+.chapter h2 {
+  transition: color 0.5s;
+}
+
+.chapter:hover h2 {
+  color: #f1dfc7;
+}
+
+.book-memory img {
+  transition:
+    transform 0.6s ease,
+    box-shadow 0.6s ease,
+    filter 0.6s ease;
+}
+
+.book-memory img:active {
+  transform: scale(0.98);
+}
+
+
+/* SECRET MESSAGE */
+
+.gothic-whisper {
+  display: inline-block;
+  position: relative;
+}
+
+.gothic-whisper::after {
+  content: " ↗";
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gothic-whisper:hover::after {
+  opacity: 1;
+}
+
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 700px) {
+
+  .chapter-navigator {
+    right: 12px;
+    top: auto;
+    bottom: 22px;
+    transform: none;
+    align-items: flex-end;
+    flex-direction: row-reverse;
+  }
+
+  .navigator-toggle {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+  }
+
+  .navigator-panel {
+    max-height: 55vh;
+  }
+
+  .chapter-navigator.expanded .navigator-panel {
+    width: min(220px, 65vw);
+    padding: 15px;
+  }
+
+  .navigator-link {
+    font-size: 16px;
+  }
+
+  .image-lightbox {
+    padding: 15px;
+  }
+
+  .image-lightbox img {
+    max-width: 92vw;
+    max-height: 75vh;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 20px;
+  }
+
+}
