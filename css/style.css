@@ -446,3 +446,43 @@ body {
     transition: none !important;
   }
 }
+/* GOTHIC NOVEL DETAILS */
+
+.gothic-note {
+  margin: 70px auto;
+  max-width: 650px;
+  padding: 35px;
+  border: 1px solid rgba(160, 90, 100, 0.35);
+  background: rgba(30, 10, 16, 0.55);
+  text-align: center;
+  animation: fadeIn 1.5s ease;
+}
+
+.gothic-note h3 {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  font-weight: normal;
+  color: #d8b8b8;
+}
+
+.gothic-note p {
+  line-height: 1.9;
+  color: #c7b5b5;
+}
+
+.gothic-whisper {
+  font-style: italic;
+  letter-spacing: 2px;
+  color: #a66b79 !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
