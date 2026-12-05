@@ -1,11 +1,16 @@
+/* =========================================
+   THE FIRST QUESTION — VISUAL EXPERIENCE
+========================================= */
+
 :root {
-  --bg: #0c0b0d;
-  --surface: #171518;
+  --bg: #09080a;
+  --surface: #151116;
   --ivory: #e8ddc8;
-  --gold: #ad9670;
+  --gold: #b69a70;
   --burgundy: #641e2b;
   --muted: #89838a;
-  --line: #302a2e;
+  --line: rgba(190, 155, 130, 0.16);
+  --glow: rgba(100, 30, 43, 0.22);
 }
 
 * {
@@ -16,6 +21,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: #54232f #09080a;
 }
 
 body {
@@ -27,9 +33,19 @@ body {
   overflow-x: hidden;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
 ::selection {
   background: var(--burgundy);
-  color: var(--ivory);
+  color: white;
 }
 
 /* READING PROGRESS */
@@ -41,7 +57,8 @@ body {
   height: 2px;
   width: 0%;
   background: var(--gold);
-  z-index: 1000;
+  box-shadow: 0 0 12px var(--gold);
+  z-index: 1200;
 }
 
 /* NAVIGATION */
@@ -56,6 +73,8 @@ body {
   align-items: center;
   border-bottom: 1px solid var(--line);
   z-index: 100;
+  background: rgba(9, 8, 10, 0.25);
+  backdrop-filter: blur(12px);
 }
 
 .brand {
@@ -74,14 +93,30 @@ body {
 .topbar nav a {
   text-decoration: none;
   color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1px;
+  font-size: 10px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  transition: color 0.3s;
+  transition: 0.4s;
+  position: relative;
+}
+
+.topbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.4s;
 }
 
 .topbar nav a:hover {
   color: var(--ivory);
+}
+
+.topbar nav a:hover::after {
+  width: 100%;
 }
 
 .menu-toggle {
@@ -90,6 +125,7 @@ body {
   background: none;
   border: none;
   font-size: 25px;
+  cursor: pointer;
 }
 
 /* HERO */
@@ -100,17 +136,48 @@ body {
   display: flex;
   align-items: center;
   padding: 150px 12% 100px;
+  overflow: hidden;
   background:
     radial-gradient(
       ellipse at 75% 45%,
-      rgba(100, 30, 43, 0.18),
+      rgba(100, 30, 43, 0.25),
       transparent 55%
     ),
-    linear-gradient(120deg, #0c0b0d, #151115);
+    linear-gradient(120deg, #09080a, #171116);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(100, 30, 43, 0.18),
+    transparent 70%
+  );
+  right: -180px;
+  top: 10%;
+  animation: breathe 8s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  content: "❦";
+  position: absolute;
+  right: 12%;
+  top: 28%;
+  font-family: Georgia, serif;
+  font-size: clamp(150px, 25vw, 340px);
+  color: rgba(182, 154, 112, 0.045);
+  pointer-events: none;
 }
 
 .hero-content {
   max-width: 850px;
+  position: relative;
+  z-index: 2;
+  animation: heroReveal 1.8s ease both;
 }
 
 .eyebrow {
@@ -153,12 +220,15 @@ body {
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  transition: 0.3s;
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
 }
 
 .read-button:hover {
   background: var(--gold);
   color: var(--bg);
+  box-shadow: 0 0 35px rgba(182, 154, 112, 0.2);
 }
 
 .read-button span {
@@ -182,7 +252,8 @@ body {
 }
 
 .intro {
-  background: var(--surface);
+  background:
+    radial-gradient(ellipse at center, #21151b, var(--surface) 70%);
   text-align: center;
   padding-top: 150px;
   padding-bottom: 150px;
@@ -207,6 +278,11 @@ body {
 .chapter {
   border-bottom: 1px solid var(--line);
   position: relative;
+  transition: border-color 0.5s;
+}
+
+.chapter:hover {
+  border-color: rgba(182, 154, 112, 0.3);
 }
 
 .chapter-label {
@@ -259,31 +335,37 @@ body {
   margin-top: 40px;
 }
 
-/* BOOK PHOTOGRAPH PLACEHOLDER */
+/* BOOK PHOTOGRAPH */
 
-.photo-placeholder {
+.book-memory {
   max-width: 520px;
-  min-height: 260px;
-  margin-top: 65px;
-  padding: 45px;
-  border: 1px dashed #51444a;
-  background: #131114;
+  margin: 0 auto;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
-.photo-placeholder p:not(.eyebrow) {
+.book-memory img {
+  width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+  cursor: zoom-in;
+  border: 1px solid var(--line);
+  padding: 12px;
+  background: #151116;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+  transition: transform 0.6s, box-shadow 0.6s;
+}
+
+.book-memory img:hover {
+  transform: scale(1.015);
+  box-shadow: 0 25px 90px rgba(100, 30, 43, 0.2);
+}
+
+.book-memory figcaption {
+  margin-top: 25px;
+  color: var(--gold);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-  color: var(--ivory);
-}
-
-.photo-placeholder small {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 15px;
+  font-size: 23px;
+  font-style: italic;
 }
 
 /* CINEMATIC INTERLUDE */
@@ -295,6 +377,8 @@ body {
   justify-content: center;
   text-align: center;
   padding: 100px 15%;
+  position: relative;
+  overflow: hidden;
   background:
     linear-gradient(
       rgba(12, 11, 13, 0.65),
@@ -308,8 +392,28 @@ body {
     );
 }
 
+.interlude::before,
+.interlude::after {
+  content: "✧";
+  position: absolute;
+  color: rgba(182, 154, 112, 0.18);
+  font-size: 100px;
+}
+
+.interlude::before {
+  top: 10%;
+  left: 10%;
+}
+
+.interlude::after {
+  bottom: 10%;
+  right: 10%;
+}
+
 .interlude-content {
   max-width: 850px;
+  position: relative;
+  z-index: 2;
 }
 
 .interlude h2 {
@@ -320,6 +424,80 @@ body {
   font-style: italic;
 }
 
+/* GOTHIC NOTE */
+
+.gothic-note {
+  margin: 70px auto;
+  max-width: 650px;
+  padding: 45px 35px;
+  border: 1px solid rgba(160, 90, 100, 0.35);
+  background:
+    radial-gradient(ellipse at top, rgba(100, 30, 43, 0.18), transparent 70%),
+    rgba(30, 10, 16, 0.55);
+  text-align: center;
+  position: relative;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.gothic-note::before,
+.gothic-note::after {
+  content: "✧";
+  position: absolute;
+  color: var(--gold);
+  opacity: 0.6;
+  font-size: 18px;
+}
+
+.gothic-note::before {
+  top: 12px;
+  left: 15px;
+}
+
+.gothic-note::after {
+  bottom: 12px;
+  right: 15px;
+}
+
+.gothic-note:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 70px rgba(100, 15, 35, 0.18);
+}
+
+.gothic-note h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: normal;
+  color: #d8b8b8;
+  margin-bottom: 20px;
+}
+
+.gothic-note p {
+  line-height: 1.9;
+  color: #c7b5b5;
+}
+
+.gothic-whisper {
+  font-style: italic;
+  letter-spacing: 2px;
+  color: #a66b79 !important;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.gothic-whisper:hover {
+  color: var(--gold) !important;
+}
+
+.jealousy-note {
+  max-width: 550px;
+  margin: 35px auto;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 26px;
+  color: var(--gold);
+}
+
 /* ENDING */
 
 .ending {
@@ -327,7 +505,7 @@ body {
   background:
     radial-gradient(
       ellipse at bottom,
-      rgba(100, 30, 43, 0.18),
+      rgba(100, 30, 43, 0.2),
       transparent 65%
     );
   padding-top: 160px;
@@ -362,6 +540,74 @@ body {
   letter-spacing: 3px;
 }
 
+/* SCROLL REVEALS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ANIMATIONS */
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes breathe {
+  from {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CURSOR ATMOSPHERE */
+
+.cursor-glow {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(115, 15, 40, 0.13),
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  z-index: 800;
+}
+
 /* MOBILE */
 
 @media (max-width: 700px) {
@@ -384,6 +630,7 @@ body {
     padding: 25px;
     flex-direction: column;
     gap: 20px;
+    min-width: 180px;
   }
 
   .topbar nav.active {
@@ -428,8 +675,20 @@ body {
     padding: 80px 9%;
   }
 
-  .photo-placeholder {
-    padding: 25px;
+  .gothic-note {
+    padding: 40px 22px;
+  }
+
+  .gothic-note h3 {
+    font-size: 2rem;
+  }
+
+  .book-memory img {
+    padding: 7px;
+  }
+
+  .cursor-glow {
+    display: none;
   }
 
 }
@@ -437,106 +696,16 @@ body {
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
+
   html {
     scroll-behavior: auto;
   }
 
-  * {
-    animation: none !important;
-    transition: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-}
-/* GOTHIC NOVEL DETAILS */
 
-.gothic-note {
-  margin: 70px auto;
-  max-width: 650px;
-  padding: 35px;
-  border: 1px solid rgba(160, 90, 100, 0.35);
-  background: rgba(30, 10, 16, 0.55);
-  text-align: center;
-  animation: fadeIn 1.5s ease;
-}
-
-.gothic-note h3 {
-  font-family: Georgia, serif;
-  font-size: 2rem;
-  font-weight: normal;
-  color: #d8b8b8;
-}
-
-.gothic-note p {
-  line-height: 1.9;
-  color: #c7b5b5;
-}
-
-.gothic-whisper {
-  font-style: italic;
-  letter-spacing: 2px;
-  color: #a66b79 !important;
-}
-/* CINEMATIC GOTHIC EXPERIENCE */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 1s ease, transform 1s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.cursor-glow {
-  position: fixed;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(
-    circle,
-    rgba(115, 15, 40, 0.13),
-    transparent 70%
-  );
-  transform: translate(-50%, -50%);
-  z-index: 999;
-  transition: left 0.12s ease, top 0.12s ease;
-}
-
-.chapter {
-  transition: border-color 0.5s ease;
-}
-
-.chapter:hover {
-  border-color: rgba(150, 70, 85, 0.35);
-}
-
-.gothic-note {
-  transition: transform 0.5s ease, box-shadow 0.5s ease;
-}
-
-.gothic-note:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 50px rgba(100, 15, 35, 0.15);
-}
-
-::selection {
-  background: #702536;
-  color: #fff;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
