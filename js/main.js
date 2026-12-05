@@ -334,3 +334,23 @@ document.addEventListener("DOMContentLoaded", () => {
   body.classList.add("experience-ready");
 
 });
+// CINEMATIC OPENING SCREEN
+
+const openingScreen =
+  document.getElementById("openingScreen");
+
+const enterStory =
+  document.getElementById("enterStory");
+
+if (openingScreen && enterStory) {
+  document.body.classList.add("opening-active");
+
+  enterStory.addEventListener("click", () => {
+    openingScreen.classList.add("closed");
+    document.body.classList.remove("opening-active");
+
+    setTimeout(() => {
+      openingScreen.remove();
+    }, 1300);
+  });
+}
