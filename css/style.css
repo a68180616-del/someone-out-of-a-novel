@@ -1082,4 +1082,6 @@ body.lightbox-open {
     margin-top: 50px;
   }
      }
-     
+body.opening-active {
+  overflow: hidden;
+}     
