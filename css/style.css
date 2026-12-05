@@ -959,3 +959,127 @@ body.lightbox-open {
   }
 
 }
+/* CINEMATIC OPENING SCREEN */
+
+.opening-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, #29131b 0%, #100b10 48%, #070608 100%);
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.opening-screen::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(182, 154, 112, 0.25);
+  pointer-events: none;
+}
+
+.opening-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  text-align: center;
+  animation: openingReveal 2s ease both;
+}
+
+.opening-content .eyebrow {
+  color: #b69a70;
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+.opening-ornament {
+  margin: 35px 0;
+  color: #a47b68;
+  font-size: 36px;
+}
+
+.opening-content h2 {
+  color: #e8ddc8;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(42px, 8vw, 76px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.opening-content h2 em {
+  color: #b78b80;
+  font-weight: 400;
+}
+
+.opening-caption {
+  margin-top: 25px;
+  color: #a99b91;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.opening-enter {
+  display: block;
+  margin: 45px auto 0;
+  padding: 15px 28px;
+  border: 1px solid #927052;
+  background: transparent;
+  color: #e8ddc8;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.opening-enter:hover {
+  background: #641e2b;
+  border-color: #b69a70;
+  letter-spacing: 5px;
+}
+
+.opening-enter span {
+  margin-left: 12px;
+}
+
+.opening-footnote {
+  display: block;
+  margin-top: 65px;
+  color: #74645e;
+  font-family: "Space Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.opening-screen.closed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes openingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .opening-content h2 {
+    font-size: 48px;
+  }
+
+  .opening-footnote {
+    margin-top: 50px;
+  }
+     }
+     
